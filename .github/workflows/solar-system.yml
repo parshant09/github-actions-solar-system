@@ -10,6 +10,7 @@ jobs:
     unit-testing:
         name: Unit Testing
         runs-on: ubuntu-latest
+        environment: MONGO_URI
         steps:
         - name: Checkout Repository
           uses: actions/checkout@v4
