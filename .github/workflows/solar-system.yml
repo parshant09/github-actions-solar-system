@@ -11,7 +11,7 @@ on:
 jobs:
     unit-testing:
         name: Unit Testing
-        runs-on: PM
+        runs-on: self-hosted
         environment: MONGO_URI
         steps:
         - name: Checkout Repository
