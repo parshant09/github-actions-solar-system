@@ -42,9 +42,10 @@ jobs:
           with:
             name: Mocha-Test-Result
             path: test-results.xml
-          services:
-            pm:
-              image: nginx:stable-alpine3.24-perl
-              ports: 
-                - 99:80
+          
+        services:
+          pm:
+            image: nginx:stable-alpine3.24-perl
+            ports: 
+              - 99:80  
 
