@@ -5,14 +5,12 @@ on:
   push:
     branches:
       - main
-      - feature
-
-
+      - 'feature/*'
+    
 jobs:
     unit-testing:
         name: Unit Testing
-        runs-on: self-hosted
-        environment: MONGO_URI
+        runs-on: ubuntu-latest
         steps:
         - name: Checkout Repository
           uses: actions/checkout@v4
@@ -21,33 +19,19 @@ jobs:
           uses: actions/setup-node@v4
           with:
             node-version: 20
-        - name: caching Dependencies
-          uses: actions/cache@v3
-          with:
-            path: node_modules
-            key: ${{runner.os}}-node_modules${{ hashfiles('package-lock.json')}}          
+    
         - name: Install Dependencies
+          uses: actions/cache@v6
+          with:
+            path: /.npm
+            key: ${{ runner.os }}-${{ steps.get-date.outputs.date }}-${{ hashFiles('**/package-lock.json') }}
           run: npm install
     
         - name: Unit Testing
-          env:
-            MONGO_URI: ${{ vars.MONGO_URI }}
-            MONGO_USERNAME: ${{ vars.MONGO_USERNAME }}
-            MONGO_PASSWORD: ${{ vars.MONGO_PASSWORD }}        
           run: npm test
-
           
         - name: Archive Test Result
           uses: actions/upload-artifact@v4
           with:
             name: Mocha-Test-Result
             path: test-results.xml
-          
-        services:
-          pm:
-            image: nginx:stable-alpine3.24-perl
-            ports: 
-              - 99:80  
-
-
-
