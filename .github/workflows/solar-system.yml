@@ -21,6 +21,10 @@ jobs:
             node-version: 20
     
         - name: Install Dependencies
+          uses: actions/cache@v6
+          with:
+            path: /.npm
+            key: ${{ runner.os }}-${{ steps.get-date.outputs.date }}-${{ hashFiles('**/package-lock.json') }}
           run: npm install
     
         - name: Unit Testing
